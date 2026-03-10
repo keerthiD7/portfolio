@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagakeerthi Darsi | Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-dark: #1044b8;
+    --blue-light: #e8f0fe;
+    --blue-mid: #3b7df7;
+    --accent: #f59e0b;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --shadow: 0 4px 24px rgba(26,86,219,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,86,219,0.16);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray-700);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: white;
+    padding: 0.5rem 1.2rem; border-radius: 6px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(135deg, #f0f5ff 0%, #ffffff 50%, #e8f4ff 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,86,219,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,125,247,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(26,86,219,0.15);
+  }
+  .hero-badge span { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: var(--blue); }
+  .hero-role {
+    font-size: 1.15rem; color: var(--gray-500);
+    margin-bottom: 1.2rem; font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--gray-700);
+    line-height: 1.7; margin-bottom: 2rem; max-width: 560px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: white;
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(26,86,219,0.3);
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.4); }
+  .btn-secondary {
+    background: white; color: var(--blue);
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    border: 2px solid var(--blue);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--blue-light); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--gray-200);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--blue);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray-500); margin-top: 0.2rem; }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700; color: var(--gray-900);
+    margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    font-size: 1rem; color: var(--gray-500);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 2rem;
+  }
+  .about-card p { color: var(--gray-700); line-height: 1.8; margin-bottom: 1rem; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .highlight-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    background: white; border-radius: 8px;
+    border: 1px solid var(--gray-200);
+    font-size: 0.9rem; color: var(--gray-700);
+  }
+  .highlight-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--gray-50); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .skill-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+  .skill-card-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; color: var(--gray-900); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: white; }
+  .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 2px; background: var(--gray-200);
+  }
+  .timeline-item { padding-left: 60px; margin-bottom: 2.5rem; position: relative; }
+  .timeline-dot {
+    position: absolute; left: 10px; top: 4px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue); border: 3px solid white;
+    box-shadow: 0 0 0 3px var(--blue-light);
+  }
+  .timeline-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 12px; padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .timeline-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .timeline-title { font-weight: 700; font-size: 1rem; color: var(--gray-900); }
+  .timeline-date {
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.25rem 0.8rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .timeline-org { color: var(--blue); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .timeline-card ul { padding-left: 1.2rem; }
+  .timeline-card li { color: var(--gray-700); font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.3rem; }
+
+  /* PROJECTS */
+  #projects { background: var(--gray-50); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.8rem; max-width: 1100px; margin: 0 auto;
+  }
+  .project-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+  .project-header {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+    padding: 1.8rem; color: white;
+  }
+  .project-emoji { font-size: 2rem; margin-bottom: 0.8rem; }
+  .project-header h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .project-header p { font-size: 0.85rem; opacity: 0.85; }
+  .project-body { padding: 1.5rem; }
+  .project-body p { color: var(--gray-700); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .tech-tag {
+    background: var(--gray-100); color: var(--gray-700);
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .project-links { display: flex; gap: 0.8rem; }
+  .project-link {
+    display: flex; align-items: center; gap: 0.4rem;
+    color: var(--blue); font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .project-link:hover { opacity: 0.7; }
+
+  /* EDUCATION */
+  #education { background: white; }
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .edu-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .edu-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+  .edu-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .edu-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.3rem; }
+  .edu-card .institution { color: var(--blue); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .edu-card .edu-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .edu-badge {
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.25rem 0.8rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* CERTIFICATIONS */
+  .certs { display: flex; gap: 1rem; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+  .cert-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 12px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    transition: all 0.3s;
+  }
+  .cert-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+  .cert-icon { font-size: 1.5rem; }
+  .cert-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+  .cert-card p { font-size: 0.8rem; color: var(--gray-500); }
+
+  /* CONTACT */
+  #contact {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+    color: white; text-align: center;
+  }
+  #contact .section-label { color: rgba(255,255,255,0.7); }
+  #contact .section-title { color: white; }
+  #contact .section-subtitle { color: rgba(255,255,255,0.8); margin: 0 auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.15); color: white;
+    padding: 0.8rem 1.5rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s; backdrop-filter: blur(8px);
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-900); color: var(--gray-500);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.85rem;
+  }
+  footer span { color: var(--blue); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Keerthi.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:keerthidarsi04@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Open to Opportunities</div>
+    <h1>Hi, I'm <span>Nagakeerthi</span><br>Darsi 👋</h1>
+    <p class="hero-role">Full Stack Java Developer • 2024 B.Tech Graduate</p>
+    <p class="hero-desc">
+      I build scalable web applications using Java, Spring Boot, and React.js.
+      Passionate about clean code, RESTful APIs, and creating real-world solutions
+      that make a difference.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8.02</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-card fade-up">
+        <p>I'm a 2024 B.Tech Information Technology graduate from Sir C.R. Reddy College of Engineering with a CGPA of 8.02. I specialize in full stack Java development with hands-on experience building production-ready applications.</p>
+        <p>During my Infosys Springboard internship, I built an Automated Test Execution Framework from scratch using Java, Spring Boot, React.js, and MySQL. I also independently developed MoodBoard — a full stack mental wellness platform.</p>
+        <p>I'm passionate about writing clean, maintainable code and solving real-world problems through technology. Currently seeking an early-career software development role where I can contribute and grow.</p>
+      </div>
+      <div class="fade-up">
+        <div class="about-highlights">
+          <div class="highlight-item"><div class="highlight-icon">🎓</div>B.Tech IT — Sir C.R. Reddy College of Engineering</div>
+          <div class="highlight-item"><div class="highlight-icon">💼</div>Infosys Springboard Virtual Internship</div>
+          <div class="highlight-item"><div class="highlight-icon">🏢</div>Datavalley India Pvt. Ltd. — ML Intern</div>
+          <div class="highlight-item"><div class="highlight-icon">📍</div>Hyderabad, Telangana, India</div>
+          <div class="highlight-item"><div class="highlight-icon">📧</div>keerthidarsi04@gmail.com</div>
+          <div class="highlight-item"><div class="highlight-icon">⚡</div>Available for full-time roles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Technical Skills</p>
+    <h2 class="section-title">What I Work With</h2>
+    <p class="section-subtitle">A well-rounded skill set spanning backend development, frontend, databases, and tools.</p>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">☕</div>
+          <h3>Languages</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">🌐</div>
+          <h3>Web Technologies</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">⚙️</div>
+          <h3>Backend</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Spring Data JPA</span>
+          <span class="skill-tag">Hibernate</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">🗄️</div>
+          <h3>Database</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">🛠️</div>
+          <h3>Tools</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Maven</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-header">
+          <div class="skill-icon">💡</div>
+          <h3>Concepts</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">SDLC</span>
+          <span class="skill-tag">JWT Auth</span>
+          <span class="skill-tag">MVC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">My Journey</h2>
+    <p class="section-subtitle">Hands-on experience through internships and structured training programs.</p>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">Java Full Stack Intern</div>
+            <span class="timeline-date">Oct 2025 – Dec 2025</span>
+          </div>
+          <div class="timeline-org">Infosys Springboard Virtual Internship</div>
+          <ul>
+            <li>Built a full stack Automated Test Execution Framework using React.js, Spring Boot, and MySQL</li>
+            <li>Developed REST APIs to manage test cases, executions, logs, and analytics</li>
+            <li>Implemented parallel test execution using Java ExecutorService with Selenium and REST-Assured</li>
+            <li>Integrated automated email alerts using Java Mail Sender for test failure notifications</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">Data Science, ML & AI Intern</div>
+            <span class="timeline-date">Feb 2024 – Apr 2024</span>
+          </div>
+          <div class="timeline-org">Datavalley India Pvt. Ltd., Eluru</div>
+          <ul>
+            <li>Participated in end-to-end ML project lifecycle including data collection, model development, and validation</li>
+            <li>Analyzed datasets to identify inconsistencies and improve model accuracy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-title">Java Full Stack Trainee</div>
+            <span class="timeline-date">Jun 2024 – Mar 2025</span>
+          </div>
+          <div class="timeline-org">JSpiders, Hyderabad</div>
+          <ul>
+            <li>Received structured training in Core Java, Spring Boot, React.js, and full stack development</li>
+            <li>Developed mini-projects applying SDLC concepts across all development phases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">What I've Built</h2>
+    <p class="section-subtitle">Real-world full stack applications built from scratch.</p>
+    <div class="projects-grid">
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-emoji">🌈</div>
+          <h3>MoodBoard</h3>
+          <p>Full Stack Mental Wellness App</p>
+        </div>
+        <div class="project-body">
+          <p>A full stack mental wellness platform with JWT authentication, mood check-ins, anonymous community posts with likes & comments, and a private journal with CRUD and search.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JWT</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/keerthiD7" class="project-link" target="_blank">⬡ GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-emoji">⚡</div>
+          <h3>Automated Test Execution Framework</h3>
+          <p>Infosys Springboard Internship Project</p>
+        </div>
+        <div class="project-body">
+          <p>A full stack test automation platform with React dashboard to create, execute, and monitor test cases. Supports parallel UI and API testing with analytics and email alerts.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">Selenium</span>
+            <span class="tech-tag">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/keerthiD7" class="project-link" target="_blank">⬡ GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-emoji">🏦</div>
+          <h3>Banking Customer Churn Prediction</h3>
+          <p>Machine Learning Project</p>
+        </div>
+        <div class="project-body">
+          <p>Built an ML model achieving ~85% accuracy to predict customer churn by analyzing 10,000+ transaction records using multiple classification algorithms.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Scikit-learn</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">Random Forest</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/keerthiD7" class="project-link" target="_blank">⬡ GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Academic Background</h2>
+    <p class="section-subtitle">Strong academic foundation in Information Technology.</p>
+    <div class="edu-grid fade-up">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <h3>B.Tech in Information Technology</h3>
+        <div class="institution">Sir C.R. Reddy College of Engineering, Eluru</div>
+        <div class="edu-meta">
+          <span class="edu-badge">2020 – 2024</span>
+          <span class="edu-badge">CGPA: 8.02 / 10</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">📚</div>
+        <h3>Intermediate (MPC)</h3>
+        <div class="institution">Sri Chaitanya Junior College, Guntur</div>
+        <div class="edu-meta">
+          <span class="edu-badge">2018 – 2020</span>
+          <span class="edu-badge">87%</span>
+        </div>
+      </div>
+    </div>
+    <br><br>
+    <p class="section-label">Certifications</p>
+    <div class="certs fade-up">
+      <div class="cert-card">
+        <div class="cert-icon">🐍</div>
+        <div><h4>Python</h4><p>Kaggle</p></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☕</div>
+        <div><h4>Java J2EE</h4><p>Wipro TalentNext</p></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏢</div>
+        <div><h4>Automated Test Execution Framework</h4><p>Infosys Springboard</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="section-subtitle">I'm actively looking for full-time opportunities. Feel free to reach out!</p>
+  <div class="contact-links">
+    <a href="mailto:keerthidarsi04@gmail.com" class="contact-link">📧 keerthidarsi04@gmail.com</a>
+    <a href="tel:+919182988240" class="contact-link">📞 +91 9182988240</a>
+    <a href="https://github.com/keerthiD7" class="contact-link" target="_blank">⬡ github.com/keerthiD7</a>
+    <a href="https://www.linkedin.com/in/nagakeerthi-darsi-5644b4285/" class="contact-link" target="_blank">in LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with ❤️ by <span>Nagakeerthi Darsi</span> • 2025</p>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
